@@ -1,0 +1,19 @@
+# Normalise to LF in the repository. The team develops on Windows; CI and both
+# deployment targets are Linux. Without this, shell scripts and the mongo-init
+# heredoc in docker-compose.yml can reach a container with CRLF and fail obscurely.
+* text=auto eol=lf
+
+# Binary — never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Generated. Collapse in diffs and mark so reviewers do not hand-edit them.
+pnpm-lock.yaml linguist-generated=true
+packages/client-ts/** linguist-generated=true
+packages/client-dart/** linguist-generated=true

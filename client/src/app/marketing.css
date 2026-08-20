@@ -1,0 +1,450 @@
+/*
+ * The editorial layer: dark bands, ornaments, marketing controls and card treatments.
+ *
+ * Two things moved this file. It used to reset the semantic tokens back to light,
+ * because the root element carried `data-theme="dark"` and the marketing pages were the
+ * one light island in a dark product — the whole product is the ivory system now, so
+ * nothing here redefines a token. And it used to live under `(public)`, which meant the
+ * sign-in and registration screens could not use the same eyebrow, button and card
+ * treatments as the pages that lead to them. It is imported from the root layout now.
+ *
+ * What is still *not* here: anything that belongs to a control the UI kit owns. The kit
+ * is the product's chrome; this is the voice the product speaks in around it.
+ */
+
+.landing-theme {
+  color-scheme: light;
+}
+
+/*
+ * The sticky header's own background.
+ *
+ * Not `bg-dg-surface-raised/92`. The Tailwind colours resolve to bare `var(--dg-*)`
+ * strings, which cannot carry an alpha modifier — Tailwind needs a
+ * `rgb(… / <alpha-value>)` form to substitute into. The `/92` produced an invalid
+ * colour and was dropped, leaving the header fully transparent: over the ivory page it
+ * looked deliberate, and over the dark green closing band the nav links vanished into
+ * the green. This is the alpha-compositing exception `globals.css` describes.
+ */
+.landing-header {
+  background-color: rgb(255 255 255 / 88%);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .landing-header {
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+  }
+}
+
+/* ── Navigation ──────────────────────────────────────────────────────────────
+ *
+ * Small, spaced capitals. At 12px the tracking is doing the work that size would
+ * normally do — it is what separates a masthead nav from a row of links.
+ */
+.landing-nav-link {
+  position: relative;
+  font-size: var(--dg-text-xs);
+  font-weight: var(--dg-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dg-ink-800);
+  transition: color var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+/*
+ * The underline grows from the centre on hover. A pseudo-element rather than
+ * `text-decoration` so it can animate — and `transform` rather than `width`, so it
+ * runs on the compositor.
+ */
+.landing-nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 1px;
+  background-color: var(--dg-saffron-500);
+  transform: scaleX(0);
+  transition: transform var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-nav-link:hover,
+.landing-nav-link:focus-visible {
+  color: var(--dg-saffron-600);
+}
+
+.landing-nav-link:hover::after,
+.landing-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.landing-nav-link[aria-current='page'] {
+  color: var(--dg-saffron-600);
+}
+
+.landing-nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.landing-nav-link:active {
+  transform: scale(0.98);
+  opacity: 0.85;
+}
+
+/* ── Bands ───────────────────────────────────────────────────────────────────
+ *
+ * Full-bleed brand-charcoal bands: announcement, feature strip, footer. Orange
+ * accents and ivory type sit on top — the two official brand colours from the
+ * style guide, not the Ayurvedic green the redesign prototype used.
+ */
+.landing-announcement {
+  background-color: var(--dg-ink-900);
+  color: var(--dg-manuscript-100);
+  font-size: var(--dg-text-xs);
+  letter-spacing: 0.06em;
+}
+
+.landing-strip {
+  background-color: var(--dg-ink-800);
+  color: var(--dg-manuscript-50);
+}
+
+.landing-footer {
+  background-color: var(--dg-ink-900);
+  color: var(--dg-manuscript-100);
+}
+
+/*
+ * A hairline between the strip's three columns, matched to the band rather than to the
+ * page. `--dg-border-subtle` is a clay tint tuned for ivory; on dark green it reads as
+ * a bright scratch.
+ */
+.landing-strip-divide {
+  border-color: rgb(247 243 232 / 18%);
+}
+
+/* ── Editorial detail ────────────────────────────────────────────────────────── */
+
+/*
+ * The eyebrow rule: a short copper line before a spaced-capitals label. The reference
+ * uses this to open every section, and it is most of what makes the page read as
+ * typeset rather than laid out.
+ */
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--dg-text-xs);
+  font-weight: var(--dg-weight-medium);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dg-copper-700);
+}
+
+.landing-eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background-color: var(--dg-copper-400);
+}
+
+/* Centred sections need the rule on both sides or the label sits off-axis. */
+.landing-eyebrow-center::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background-color: var(--dg-copper-400);
+}
+
+/* On a dark band the copper goes muddy; the rule and the label both lift to clay. */
+.landing-eyebrow-inverse {
+  color: var(--dg-manuscript-300);
+}
+
+.landing-eyebrow-inverse::before,
+.landing-eyebrow-inverse::after {
+  background-color: var(--dg-manuscript-400);
+}
+
+/*
+ * A rule with a rotated square at its centre. One ornament, used between the hero
+ * subhead and its supporting copy and nowhere else — a decorative mark that appears
+ * three times stops being a detail and becomes a texture.
+ */
+.landing-ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--dg-copper-400);
+}
+
+.landing-ornament::before,
+.landing-ornament::after {
+  content: '';
+  height: 1px;
+  background-color: currentcolor;
+}
+
+.landing-ornament::before {
+  width: 3.5rem;
+}
+
+.landing-ornament::after {
+  width: 1.5rem;
+  opacity: 0.5;
+}
+
+.landing-ornament > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  rotate: 45deg;
+  border: 1px solid currentcolor;
+}
+
+/* The mandala watermarks. Barely there by design — at 8% they are paper texture. */
+.landing-mandala {
+  opacity: 0.08;
+  pointer-events: none;
+  color: var(--dg-saffron-500);
+}
+
+.landing-mandala-inverse {
+  opacity: 0.06;
+  color: var(--dg-manuscript-200);
+}
+
+/* ── Surfaces ────────────────────────────────────────────────────────────────── */
+
+/*
+ * The hero still life sits on this: a warm plate with a low, wide shadow, so the
+ * composition inside it reads as photographed on a surface rather than drawn on the
+ * page.
+ */
+.landing-hero-plate {
+  border-radius: var(--dg-radius-2xl);
+  background:
+    radial-gradient(120% 90% at 70% 8%, var(--dg-manuscript-50) 0%, transparent 60%),
+    linear-gradient(160deg, var(--dg-manuscript-100) 0%, var(--dg-manuscript-200) 100%);
+  box-shadow: 0 32px 64px -40px rgb(31 26 22 / 45%);
+}
+
+.landing-stone-slab {
+  background: linear-gradient(
+    165deg,
+    var(--dg-manuscript-50) 0%,
+    var(--dg-clay-100) 45%,
+    var(--dg-clay-300) 100%
+  );
+}
+
+/*
+ * The product-style card. A hairline, a white face, and a shadow that only appears on
+ * hover — a grid of cards that are all already lifted has no hierarchy left to give.
+ */
+.landing-card {
+  border-radius: var(--dg-radius-xl);
+  background-color: var(--dg-surface-raised);
+  border: 1px solid var(--dg-border-subtle);
+  transition:
+    border-color var(--dg-duration-slow) var(--dg-easing-standard),
+    box-shadow var(--dg-duration-slow) var(--dg-easing-standard),
+    transform var(--dg-duration-fast) var(--dg-easing-standard),
+    opacity var(--dg-duration-fast) var(--dg-easing-standard);
+}
+
+.landing-card:active {
+  transform: scale(0.985);
+  opacity: 0.94;
+}
+
+.landing-card:hover {
+  border-color: var(--dg-clay-300);
+  box-shadow: 0 24px 48px -32px rgb(31 26 22 / 35%);
+  transform: translateY(-4px);
+}
+
+/* Doctor search cards: lift + slight scale together on hover. */
+.landing-card.doctor-card-interactive:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* The tinted panel behind a card's visual, so the composition is not floating on white. */
+.landing-card-media {
+  border-radius: var(--dg-radius-xl) var(--dg-radius-xl) 0 0;
+  background:
+    radial-gradient(80% 70% at 50% 20%, var(--dg-manuscript-50) 0%, transparent 70%),
+    var(--dg-manuscript-100);
+}
+
+.landing-quote-band {
+  background-color: var(--dg-manuscript-100);
+}
+
+/* ── Controls ────────────────────────────────────────────────────────────────── */
+
+/*
+ * The marketing call to action.
+ *
+ * A class rather than `buttonClasses({ variant: 'primary' })` plus overrides. `cn` is a
+ * plain join with no Tailwind merge, so `bg-dg-manuscript-50` appended after
+ * `bg-dg-primary` does not win — both land in the class list and whichever utility the
+ * stylesheet emits later applies. That is order-dependent and silent, and it is why the
+ * cream-on-green button in the closing band and the footer rendered dark green.
+ *
+ * The kit's button is still the right thing inside the product, where a control should
+ * look like every other control. This is a different object: square, spaced capitals,
+ * and sized for a hero.
+ */
+.landing-solid-btn,
+.landing-solid-btn-inverse {
+  display: inline-flex;
+  border-radius: var(--dg-radius-lg);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 1.75rem;
+  border: 1px solid transparent;
+  font-size: var(--dg-text-xs);
+  font-weight: var(--dg-weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dg-duration-base) var(--dg-easing-standard),
+    color var(--dg-duration-base) var(--dg-easing-standard),
+    transform var(--dg-duration-base) var(--dg-easing-standard),
+    box-shadow var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-solid-btn {
+  background-color: var(--dg-primary);
+  border-color: var(--dg-primary-border);
+  color: var(--dg-text-on-primary);
+}
+
+.landing-solid-btn:hover {
+  background-color: var(--dg-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px rgb(242 103 39 / 45%);
+}
+
+.landing-solid-btn:active,
+.landing-solid-btn-inverse:active,
+.landing-outline-btn:active,
+.landing-outline-btn-inverse:active {
+  transform: translateY(0) scale(0.98);
+  opacity: 0.92;
+}
+
+.landing-solid-btn-inverse {
+  background-color: var(--dg-manuscript-50);
+  border-color: var(--dg-manuscript-50);
+  color: var(--dg-ink-900);
+}
+
+.landing-solid-btn-inverse:hover {
+  background-color: var(--dg-manuscript-100);
+  transform: translateY(-1px);
+}
+
+.landing-solid-btn svg,
+.landing-solid-btn-inverse svg,
+.landing-outline-btn svg {
+  transition: transform var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-solid-btn:hover svg,
+.landing-solid-btn-inverse:hover svg,
+.landing-outline-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/*
+ * The outline button. Not a `ghost` from the UI kit: this is spaced capitals with a
+ * square corner, and it fills with green on hover rather than tinting.
+ */
+.landing-outline-btn {
+  display: inline-flex;
+  border-radius: var(--dg-radius-lg);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--dg-saffron-500);
+  color: var(--dg-saffron-600);
+  background-color: transparent;
+  font-size: var(--dg-text-xs);
+  font-weight: var(--dg-weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dg-duration-base) var(--dg-easing-standard),
+    color var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-outline-btn:hover {
+  background-color: var(--dg-primary);
+  color: var(--dg-text-on-primary);
+}
+
+/* The same control on a dark band. */
+.landing-outline-btn-inverse {
+  border-color: var(--dg-manuscript-300);
+  color: var(--dg-manuscript-50);
+}
+
+.landing-outline-btn-inverse:hover {
+  background-color: var(--dg-manuscript-50);
+  color: var(--dg-ink-900);
+}
+
+/*
+ * A text link that ends in an arrow. The arrow moves, the text does not — the whole
+ * label sliding on hover is what makes a link feel unstable to read.
+ */
+.landing-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--dg-text-xs);
+  font-weight: var(--dg-weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid currentcolor;
+  transition: opacity var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-arrow-link svg {
+  transition: transform var(--dg-duration-base) var(--dg-easing-standard);
+}
+
+.landing-arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ── Section rhythm ──────────────────────────────────────────────────────────── */
+
+.landing-service-bar {
+  border-block-start: 1px solid var(--dg-border-subtle);
+}
+
+/*
+ * Vertical hairlines between the commitment columns, and only between them — a border
+ * on every child leaves a rule hanging off the last one. Suppressed below the grid's
+ * breakpoint, where the columns stack and a vertical rule is meaningless.
+ */
+@media (min-width: 1024px) {
+  .landing-divided-row > * + * {
+    border-inline-start: 1px solid var(--dg-border-subtle);
+  }
+}
+
+/* Scrollable regions without visible scrollbars (topics, up-next, catalog lists). */
+.dg-scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.dg-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}

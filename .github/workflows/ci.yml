@@ -1,0 +1,214 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CI never sees a real secret. These satisfy the Zod env schema so the API can be
+  # built and booted; nothing here grants access to anything.
+  NODE_ENV: test
+  PORT: '4000'
+  APP_VERSION: ci-${{ github.sha }}
+  MONGODB_URI: mongodb://localhost:27017/dheergayush?replicaSet=rs0&directConnection=true
+  REDIS_URL: redis://localhost:6379
+  JWT_SECRET: ci-placeholder-secret-not-used-anywhere-0123456789
+  JWT_REFRESH_SECRET: ci-placeholder-refresh-secret-not-used-01234567890
+  CORS_ORIGINS: http://localhost:3000
+  LOG_LEVEL: warn
+  API_URL: http://localhost:4000
+  NEXT_PUBLIC_API_URL: http://localhost:4000
+
+  # Phase 3 — Firebase phone auth, against the emulator.
+  #
+  # No Firebase account and no service account key are involved: a project id starting
+  # with `demo-` puts the emulator in demo mode, where it refuses to reach any real
+  # Google service. `firebase-tools` is already a devDependency and the Auth emulator
+  # is a Node binary, so this needs no JVM either — the Playwright config starts it as
+  # a `webServer` alongside `pnpm dev`.
+  #
+  # The API's env schema refuses to boot a *production* process with
+  # FIREBASE_AUTH_EMULATOR_HOST set, because the emulator accepts unsigned tokens.
+  # NODE_ENV is `test` here, so that guard is satisfied rather than bypassed.
+  FIREBASE_PROJECT_ID: demo-dheergayush
+  FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+  NEXT_PUBLIC_FIREBASE_API_KEY: demo-api-key
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: demo-dheergayush
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: demo-dheergayush.firebaseapp.com
+  NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL: http://127.0.0.1:9099
+
+  # Phase 5 — Razorpay is deliberately absent, which puts the API in its local payment
+  # sandbox: the same code path, with order ids minted in-process and webhooks signed
+  # from a derived secret. That is what makes the state machine, webhook idempotency,
+  # the refund unique index and the follow-up counter verifiable with no account. The
+  # env schema refuses to boot a *production* process this way.
+
+jobs:
+  # --------------------------------------------------------------------------
+  # This job is the mechanism that makes the single-contract rule real (spec 6.2).
+  # Without it, `openapi.yaml` is a document somebody may or may not have run the
+  # generator against, and the web app and the Flutter app drift exactly the way
+  # v1's did — the difference being that v1 could only detect the drift after the
+  # fact. It runs on its own so the failure is unmistakable.
+  # --------------------------------------------------------------------------
+  contract:
+    name: generated code matches the spec
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Regenerate design tokens and both clients
+        run: pnpm generate
+
+      - name: Fail if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated code is out of date. Run 'pnpm generate' and commit the result."
+            echo
+            echo "Changed files:"
+            git status --porcelain
+            echo
+            git --no-pager diff --stat
+            exit 1
+          fi
+          echo "Generated code matches openapi.yaml and tokens.json."
+
+  build:
+    name: install → lint → typecheck → test → build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # `pnpm test` includes the `*.int-spec.ts` money-path suite, which needs a real
+      # replica set: a unique index, a conditional update's match count and a rollback
+      # are properties of MongoDB, not of our code, and asserting them against a fake
+      # proves only that the fake behaves as expected. They fail loudly rather than
+      # skipping, so this step is not optional.
+      - name: Start MongoDB replica set and Redis
+        run: |
+          docker compose up -d --wait mongo redis
+          docker compose run --rm mongo-init
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  # --------------------------------------------------------------------------
+  # The cross-language guard on `agoraUid`. Both suites read the same
+  # `uid-vectors.json`; if the TypeScript and Dart derivations ever disagree, the
+  # two call participants land in different Agora channels and each sees an empty
+  # call — silent at runtime, and indistinguishable from "the doctor never joined".
+  # --------------------------------------------------------------------------
+  dart:
+    name: dart client — analyze + uid vectors
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Fetch dependencies
+        working-directory: packages/client-dart
+        run: dart pub get
+
+      - name: Analyze
+        working-directory: packages/client-dart
+        run: dart analyze
+
+      - name: Test against the shared UID vectors
+        working-directory: packages/client-dart
+        run: dart test
+
+  e2e:
+    name: playwright — phase verification
+    runs-on: ubuntu-latest
+    needs: [contract, build]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # The phase-2 spec shells out to `pnpm test:dart`, which needs a real SDK.
+      # Without this, the cross-language UID check reports itself as skipped.
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # A service container cannot run `rs.initiate()`, so the replica set is started
+      # here instead. Transactions require it (spec P6) — a standalone mongod would let
+      # the suite pass locally and fail the moment a payment is captured.
+      - name: Start MongoDB replica set and Redis
+        run: |
+          docker compose up -d --wait mongo redis
+          # `run --rm`, not `up --exit-code-from`: the latter implies
+          # --abort-on-container-exit and would tear down mongo the moment init finishes.
+          docker compose run --rm mongo-init
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build
+        run: pnpm build
+
+      - name: Run phase verification
+        run: pnpm test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

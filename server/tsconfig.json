@@ -1,0 +1,24 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    // Must live INSIDE outDir. `nest build` deletes dist on every run; a build-info file
+    // outside it survives, tsc then believes the output is current, and emits nothing —
+    // leaving `dist/main.js` missing with a misleading "Found 0 errors".
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "baseUrl": "./",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "strictPropertyInitialization": false,
+    // The prescription PDF is a React tree — `@react-pdf/renderer` has no other API.
+    // `react-jsx` rather than `react` so no `import React` is needed in a file that
+    // renders no DOM. It affects exactly one directory; nothing else here uses JSX.
+    "jsx": "react-jsx",
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

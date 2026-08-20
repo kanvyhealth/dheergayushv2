@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "incremental": false,
+    "types": ["node"]
+  },
+  // The generators are the reason the two clients cannot drift. tsx runs them without
+  // typechecking, so `pnpm typecheck` checks them here instead — a bug in an emitter
+  // would otherwise surface as invalid Dart rather than a type error.
+  "include": ["**/*.ts", "../packages/tokens/src/color.ts", "../packages/contracts/src/constants.ts"]
+}

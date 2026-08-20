@@ -1,0 +1,13 @@
+{
+  "$comment": "Firebase Auth emulator only. Local development and CI verify the real firebase-admin verification path against this, so phone sign-in works end to end with no Firebase account and no service account key. `demo-` project ids put the emulator in demo mode, where it refuses to reach any real Google service. Start it with `pnpm emulator`.",
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

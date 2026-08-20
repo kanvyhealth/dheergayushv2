@@ -1,0 +1,152 @@
+# Local development dependencies for Dheergayush v2.
+#
+# MongoDB runs as a SINGLE-NODE REPLICA SET, not a standalone instance. This is not
+# optional: spec P6 requires payment capture, consultation creation, and follow-up
+# plan grants to be one transaction or none, and MongoDB transactions are unavailable
+# on a standalone mongod. A standalone would let you build the whole app and then fail
+# at the first `session.startTransaction()`.
+#
+#   docker compose up -d
+#
+# `mongo-init` runs once, initiates the replica set, waits for the node to become
+# PRIMARY, and exits 0. It is idempotent — re-running `up` on an already-initiated
+# set is a no-op.
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: dheergayush-mongo
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Plain liveness only. Replica-set readiness is mongo-init's job.
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  mongo-init:
+    image: mongo:7.0
+    container_name: dheergayush-mongo-init
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: 'no'
+    # The replica-set member is registered as `mongo:27017` — the name that resolves on
+    # the compose network. Processes on the HOST cannot resolve that name, so they must
+    # connect with `directConnection=true` (see MONGODB_URI in .env.example), which skips
+    # topology discovery. Transactions work fine over a direct connection to a primary.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        set -e
+        echo "[mongo-init] initiating replica set rs0 (idempotent)..."
+        mongosh --quiet --host mongo:27017 --eval '
+          try {
+            rs.status();
+            print("[mongo-init] replica set already initiated");
+          } catch (e) {
+            print("[mongo-init] rs.status() failed (" + e.codeName + ") — initiating");
+            rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] });
+          }
+        '
+        echo "[mongo-init] waiting for PRIMARY..."
+        for i in $$(seq 1 60); do
+          if mongosh --quiet --host mongo:27017 --eval 'db.hello().isWritablePrimary' | grep -q true; then
+            echo "[mongo-init] PRIMARY is up"
+            # Prove transactions actually work. If this fails, every later phase fails.
+            mongosh --quiet --host mongo:27017 --eval '
+              const s = db.getMongo().startSession();
+              s.startTransaction();
+              s.getDatabase("dheergayush").getCollection("replset_probe").insertOne({ ok: 1 });
+              s.abortTransaction();
+              s.endSession();
+              print("[mongo-init] transaction probe OK");
+            '
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "[mongo-init] TIMED OUT waiting for PRIMARY" >&2
+        exit 1
+
+  redis:
+    image: redis:7-alpine
+    container_name: dheergayush-redis
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ---------------------------------------------------------------- storage ----
+  #
+  # MinIO stands in for Cloudflare R2, and it is not a fake: R2 *is* the S3 API, the
+  # API talks to both through @aws-sdk/client-s3, and the only difference between them
+  # is the endpoint. Signed PUTs, signed short-TTL GETs, content-type and
+  # content-length pinning, and 403s on an expired signature all behave here exactly
+  # as they will in production.
+  #
+  # That matters more than convenience. Phase 7 is where a patient's medical reports
+  # start existing, and its central rule — a doctor may read only reports attached to
+  # a consultation they are a party to — is worth nothing if it is verified against a
+  # stub. Same trade as the Mongo replica set: real dependency, local instance.
+  #
+  # Path-style addressing, because `bucket.localhost` does not resolve.
+  minio:
+    image: minio/minio:latest
+    container_name: dheergayush-minio
+    command: ['server', '/data', '--console-address', ':9001']
+    environment:
+      MINIO_ROOT_USER: dheergayush-local
+      MINIO_ROOT_PASSWORD: dheergayush-local-secret
+    ports:
+      # 9000 is the S3 API; 9001 is the web console, handy for looking at what was
+      # actually uploaded. The Firebase Auth emulator is on 9099 and does not clash.
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  # Creates the bucket. Idempotent — `mb --ignore-existing` is a no-op on a re-run.
+  minio-init:
+    image: minio/mc:latest
+    container_name: dheergayush-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: 'no'
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        mc alias set local http://minio:9000 dheergayush-local dheergayush-local-secret
+        mc mb --ignore-existing local/dheergayush-dev
+        echo "[minio-init] bucket dheergayush-dev ready"
+        # Deliberately NOT public. Every read goes through a short-TTL signed URL
+        # minted by the API after it has checked who is asking — an anonymous-read
+        # bucket would make the whole access-control rule decorative.
+        mc anonymous set none local/dheergayush-dev
+        echo "[minio-init] bucket is private; reads are signed per request"
+
+volumes:
+  mongo-data:
+  redis-data:
+  minio-data:

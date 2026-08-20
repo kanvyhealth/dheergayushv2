@@ -1,0 +1,37 @@
+node_modules/
+dist/
+build/**/dist/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# env — never commit real secrets. .env.example is the only committed env file.
+.env
+.env.*
+!.env.example
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# editors / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local docker volumes
+.docker-data/
+
+# firebase emulator
+firebase-debug.log
+ui-debug.log
+.firebase/
+
+# Screenshots from `node scripts/ui-audit.mjs`. Regenerated on every run.
+.ui-audit/

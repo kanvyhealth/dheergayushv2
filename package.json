@@ -1,0 +1,43 @@
+{
+  "name": "dheergayush",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "emulator": "firebase emulators:start --only auth --project demo-dheergayush",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck && tsc -p e2e/tsconfig.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
+    "test": "turbo run test",
+    "test:dart": "tsx scripts/test-dart.ts",
+    "test:e2e": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "seed": "tsx scripts/seed.ts",
+    "generate": "pnpm generate:tokens && pnpm generate:clients",
+    "generate:clients": "tsx scripts/generate-clients.ts",
+    "generate:tokens": "tsx scripts/generate-tokens.ts",
+    "verify:phase": "tsx scripts/verify-phase.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@playwright/test": "1.49.1",
+    "@types/bcrypt": "^6.0.0",
+    "@types/node": "22.10.5",
+    "@typescript-eslint/eslint-plugin": "8.19.1",
+    "@typescript-eslint/parser": "8.19.1",
+    "bcrypt": "^6.0.0",
+    "eslint": "8.57.1",
+    "firebase-tools": "13.29.1",
+    "mongoose": "8.9.5",
+    "prettier": "3.4.2",
+    "tsx": "4.19.2",
+    "turbo": "2.3.3",
+    "typescript": "5.7.3",
+    "yaml": "2.9.0"
+  }
+}

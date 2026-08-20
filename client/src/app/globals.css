@@ -1,0 +1,394 @@
+/*
+ * The palette, spacing, type and motion tokens are NOT written here. They come from
+ * `@dheergayush/tokens/generated/tokens.css`, imported in `layout.tsx` before this
+ * file, and generated from `packages/tokens/tokens.json`.
+ *
+ * Phase 1 mirrored the eight base hexes in this file by hand. That mirror is gone —
+ * a raw hex in a stylesheet or a component is exactly what the token package exists
+ * to prevent (CLAUDE.md conventions). The `rgb(... / n%)` values in the glass and glow
+ * utilities below are the one exception, and they are alpha compositing rather than
+ * colour choices: `color-mix()` against a token would be the pure version and Safari 15
+ * does not have it.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /*
+     * Smooth scrolling for in-page anchors — switched off entirely under
+     * `prefers-reduced-motion` at the bottom of this file, where the whole motion
+     * system is neutralised in one place.
+     */
+    scroll-behavior: smooth;
+
+    /* The header is sticky; without this an anchored heading lands underneath it. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--dg-surface);
+    color: var(--dg-text);
+    font-family: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: var(--dg-text-base);
+    line-height: var(--dg-leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+
+    /*
+     * The ambient field the whole UI sits on.
+     *
+     * Two very wide, very low-opacity radial gradients fixed to the viewport, so they
+     * do not scroll with content. On the old near-black page these existed to stop it
+     * reading as a black rectangle; on ivory they do the opposite job and are quieter
+     * for it — a breath of green at the top left and warm clay at the bottom right,
+     * which is what keeps a large flat cream page from going grey under a monitor's
+     * white point. One paint, no animated canvas.
+     */
+    /*
+     * Halved again now the page is white. At 5% over ivory these read as warmth; over
+     * white they read as a stain, and a page asked to be white should be white. What is
+     * left is barely a tint at the two far corners — enough that a large empty screen is
+     * not a flat sheet, not enough to see as colour.
+     */
+    background-image:
+      radial-gradient(60rem 60rem at 8% -10%, rgb(34 69 47 / 2.5%), transparent 65%),
+      radial-gradient(50rem 50rem at 100% 105%, rgb(140 74 38 / 2%), transparent 65%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /*
+   * The display treatment. One family now, so this sets weight and tracking rather
+   * than swapping the face.
+   *
+   * Still opted into per heading rather than applied to every h1–h6: an h5 in a dense
+   * admin table is 14px UI chrome and must not get -0.03em tracking.
+   */
+  .font-display {
+    /*
+     * The family comes from the `font-display` utility in `tailwind.config.ts`, which
+     * resolves to Cormorant. This rule is the rest of the treatment.
+     *
+     * Weight 500, not semibold: Cormorant is a light-bodied Garamond and 600 at hero
+     * size reads as a bold serif rather than an editorial one. Tracking is near-neutral
+     * for the same reason — the -0.03em here was tuned for Poppins, and a serif tightened
+     * that far collides at the ascenders.
+     */
+    font-weight: var(--dg-weight-medium);
+    letter-spacing: -0.005em;
+    line-height: var(--dg-leading-tight);
+
+    /*
+     * Lining figures, not the old-style set Cormorant ships as its default.
+     *
+     * Old-style numerals sit on the x-height with descenders, which is beautiful in
+     * running prose and wrong everywhere this face is actually used for numbers: a
+     * price renders "₹166" with a 1 the size of an i, a product called "Taila 101"
+     * reads as "IOI", and the admin dashboard's metric tiles turn into lowercase
+     * squiggles. Legibility of a figure wins over the texture of a paragraph on a
+     * platform that quotes fees and doses.
+     */
+    font-variant-numeric: lining-nums;
+  }
+
+  /*
+   * Uppercase display, the treatment the hero and the section titles use. Capitals set
+   * solid look jammed; the extra tracking is what makes them read as a masthead.
+   */
+  .font-display-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: var(--dg-weight-regular);
+  }
+
+  /*
+   * Wired now even though v1 ships English-only, so switching a string to Hindi or
+   * Malayalam later is a translation job and not a font-loading project.
+   */
+  :lang(hi) {
+    font-family: var(--font-noto-devanagari), serif;
+  }
+
+  :lang(ml) {
+    font-family: var(--font-noto-malayalam), sans-serif;
+  }
+
+  /* Keeps the scrollbar in the palette rather than letting the browser paint a
+     blue-grey one down the edge of a warm page. */
+  * {
+    scrollbar-color: var(--dg-border) transparent;
+  }
+
+  ::selection {
+    background-color: var(--dg-primary);
+    color: var(--dg-text-on-primary);
+  }
+
+  /*
+   * Lightweight route enter — replaces the root-level Framer Motion wrapper so every
+   * page does not ship the motion runtime just to fade in.
+   */
+  @keyframes dg-page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #main {
+    animation: dg-page-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer components {
+  /*
+   * ── Layout ────────────────────────────────────────────────────────────────
+   *
+   * `dg-shell` is the edge-to-edge section container: full width, with padding that
+   * grows with the viewport rather than a fixed narrow column.
+   *
+   * `dg-measure` is the opt-in for running prose. Full-bleed layout is the brief, but a
+   * 1600px line of body text is unreadable at any level of polish, so long-form copy
+   * still gets a measure — the *container* is edge to edge, the paragraph inside it is
+   * not.
+   */
+  /*
+   * No `max-width`. The container is the viewport, and only the padding grows.
+   *
+   * It was capped at 96rem, which on anything wider than about 1700px left a band of
+   * empty page down each side — the layout stopped at a line the screen did not have.
+   * Long-form prose still gets `dg-measure`, because a 1900px line of body text is
+   * unreadable at any width of container.
+   */
+  .dg-shell {
+    width: 100%;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .dg-shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .dg-shell {
+      padding-inline: 4rem;
+    }
+  }
+
+  .dg-measure {
+    max-width: 68ch;
+  }
+
+  /*
+   * A single-column shell for forms and reading pages.
+   *
+   * **The one place still capped, deliberately.** `dg-shell` is edge to edge now, but a
+   * password field stretched across a 1900px monitor is not full-bleed design, it is a
+   * form nobody can scan — the eye has to travel the whole width to get from a label to
+   * its input. Widened from 46rem to 64rem so it feels roomier alongside the full-bleed
+   * pages, and no further.
+   */
+  .dg-shell-narrow {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 64rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .dg-shell-narrow {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /*
+   * ── Glass ─────────────────────────────────────────────────────────────────
+   *
+   * A translucent panel with a blurred backdrop and a hairline top highlight, which is
+   * what reads as "lit from above" rather than "grey box".
+   *
+   * **The fallback is opaque, not transparent.** Without the `@supports` guard, a
+   * browser with no `backdrop-filter` renders body text over a page-wide gradient at
+   * 62% opacity — which fails contrast, silently, only for those users. The base rule
+   * is a solid surface and the blur is layered on only where it actually works.
+   */
+  .dg-glass {
+    position: relative;
+    background-color: var(--dg-surface-raised);
+    border: 1px solid var(--dg-border-subtle);
+    border-radius: var(--dg-radius-xl);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .dg-glass {
+      /* Warm white at 72% over ivory. Higher than the 62% the dark theme used: a light
+         panel on a light page has far less to separate it from the background, so it
+         leans on opacity and the hairline border rather than on the blur alone. */
+      background-color: rgb(255 253 248 / 72%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      backdrop-filter: blur(18px) saturate(120%);
+    }
+  }
+
+  /* The lit edge. Absolutely positioned so it cannot affect layout. */
+  .dg-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 55%), transparent 42%);
+    pointer-events: none;
+  }
+
+  /*
+   * ── Glow ──────────────────────────────────────────────────────────────────
+   *
+   * `dg-glow` is an ambient halo behind a focal element. `dg-glow-hover` is the
+   * interactive version: a border that lifts and a soft bloom. Both animate only
+   * `box-shadow`, `border-color` and `transform`, so a grid of forty cards stays on the
+   * compositor instead of relayouting on every pointer move.
+   */
+  .dg-glow {
+    box-shadow:
+      0 0 0 1px var(--dg-border-subtle),
+      0 24px 64px -24px rgb(34 69 47 / 22%);
+  }
+
+  .dg-glow-hover {
+    transition:
+      border-color var(--dg-duration-base) var(--dg-easing-standard),
+      box-shadow var(--dg-duration-base) var(--dg-easing-standard),
+      transform var(--dg-duration-base) var(--dg-easing-standard);
+  }
+
+  .dg-glow-hover:hover {
+    border-color: var(--dg-primary-border);
+    box-shadow: 0 18px 48px -20px rgb(34 69 47 / 28%);
+  }
+
+  /*
+   * A hairline rule that fades at both ends. Used between sections instead of a full
+   * border, which on a dark page reads as a seam.
+   */
+  .dg-rule {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--dg-border) 15%,
+      var(--dg-border) 85%,
+      transparent
+    );
+  }
+
+  /*
+   * Gradient display text.
+   *
+   * `background-clip: text` needs a transparent fill, so the `color` fallback outside
+   * the `@supports` block is the thing that matters: without it, a browser that cannot
+   * clip renders transparent text on a transparent background — an invisible headline.
+   */
+  .dg-gradient-text {
+    color: var(--dg-text);
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .dg-gradient-text {
+      /*
+        Ends on the deep green rather than running through to the accent.
+
+        Every stop has to be readable on the page surface on its own, because the last
+        glyph is sitting on one: `--dg-primary` measures 9.7:1 against `--dg-surface`.
+        The earlier version interpolated between two bright stops and the midpoint —
+        which is where the final word landed — was not.
+      */
+      background-image: linear-gradient(
+        100deg,
+        var(--dg-text) 0%,
+        var(--dg-text) 25%,
+        var(--dg-primary) 95%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  /* An eyebrow label: small, spaced, muted. */
+  .dg-eyebrow {
+    font-size: var(--dg-text-xs);
+    font-weight: var(--dg-weight-semibold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dg-text-muted);
+  }
+}
+
+/*
+ * Accessibility floor, spec Section 7. Non-negotiable, so it lives in base CSS rather
+ * than being remembered per component.
+ *
+ * This is also what makes the Framer Motion layer safe. `MotionConfig reducedMotion`
+ * in the root layout handles the JS-driven animations; this handles everything
+ * CSS-driven, including the ambient loops below and `scroll-behavior`. Both are needed
+ * — neither one covers the other.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #main {
+    animation: none !important;
+  }
+}
+
+/*
+ * Ambient drift for the hero orbs.
+ *
+ * CSS rather than Framer Motion because it runs forever on an element nobody interacts
+ * with: a keyframe animation on `transform` stays on the compositor and costs no
+ * JavaScript frames, where a motion component would keep a spring alive for the life of
+ * the page. Neutralised by the reduced-motion block above.
+ */
+@keyframes dg-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.06);
+  }
+}
+
+.dg-drift {
+  animation: dg-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dg-drift-slow {
+  animation: dg-drift 22s ease-in-out infinite reverse;
+  will-change: transform;
+}

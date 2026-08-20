@@ -1,0 +1,264 @@
+/* GENERATED FILE — DO NOT EDIT.
+/*
+/* Produced by `pnpm generate:tokens` from packages/tokens/tokens.json.
+/* Edit the JSON and regenerate. CI regenerates and fails if this file changes.
+*/
+
+:root {
+  /* Base palette — spec Section 7. */
+  --dg-saffron: #f26727; /* Brand orange — logo, accents, highlights (official brand colour) */
+  --dg-saffron-deep: #c4491a; /* Primary border, links on manuscript */
+  --dg-tulsi: #22452f; /* Primary actions, dark bands, availability, success. Deepened from #1F6B45 in the Ayurvedic redesign: the mid-green read as a status chip rather than a brand, and the design leads with full-bleed dark-green bands that a 700-weight green cannot carry. The source colour now anchors stop 800, so `tulsi.800` is the band and button green and `tulsi.700` is the lighter fill beneath it. */
+  --dg-copper: #8c4a26; /* Accents, prescription seals, focus ring */
+  --dg-manuscript: #f7f3e8; /* Page surface — ivory. Was #FFF3E9, a peach cream that pulled pink against green; this is the neutral warm ivory the redesign's dark-green bands and copper detail sit on. */
+  --dg-ink: #3c3c3c; /* Brand charcoal — body text, headings, logo wordmark (official brand colour) */
+  --dg-clay: #e5d9c7; /* Borders, dividers */
+  --dg-alert: #b3261e; /* Destructive, refunds, emergency notice */
+  --dg-void: #0b1020; /* Dark theme surfaces. The 50-900 scale spans near-white to near-black, so both ends of the dark UI come from one hue. Named `void` rather than `space` because `--dg-space-*` is already the spacing scale — `--dg-space-100` reading as a colour would be a trap. */
+  --dg-aurora: #4cc9f0; /* Dark theme focus rings and glow accents. Cool, so it reads against saffron rather than blending into it. */
+
+  /* 50–900 scales, generated in OKLab so the steps look even. */
+  --dg-saffron-50: #ffeddf;
+  --dg-saffron-100: #ffdcc6;
+  --dg-saffron-200: #ffbf9f;
+  --dg-saffron-300: #ff9d71;
+  --dg-saffron-400: #fd7b45;
+  --dg-saffron-500: #f26727;
+  --dg-saffron-600: #ca4100;
+  --dg-saffron-700: #a62700;
+  --dg-saffron-800: #7d0800;
+  --dg-saffron-900: #500000;
+  --dg-saffron-deep-50: #ffede2;
+  --dg-saffron-deep-100: #ffddcc;
+  --dg-saffron-deep-200: #ffc1a8;
+  --dg-saffron-deep-300: #ffa07f;
+  --dg-saffron-deep-400: #f78058;
+  --dg-saffron-deep-500: #e06338;
+  --dg-saffron-deep-600: #c4491a;
+  --dg-saffron-deep-700: #a02f00;
+  --dg-saffron-deep-800: #791500;
+  --dg-saffron-deep-900: #4c0000;
+  --dg-tulsi-50: #eef9f1;
+  --dg-tulsi-100: #def0e3;
+  --dg-tulsi-200: #c4dfcc;
+  --dg-tulsi-300: #a5c9b0;
+  --dg-tulsi-400: #88b395;
+  --dg-tulsi-500: #6e9b7d;
+  --dg-tulsi-600: #568265;
+  --dg-tulsi-700: #3e674c;
+  --dg-tulsi-800: #22452f;
+  --dg-tulsi-900: #0e2a19;
+  --dg-copper-50: #fff1e7;
+  --dg-copper-100: #ffe3d3;
+  --dg-copper-200: #fbcbb4;
+  --dg-copper-300: #edaf90;
+  --dg-copper-400: #db936e;
+  --dg-copper-500: #c47952;
+  --dg-copper-600: #a9603a;
+  --dg-copper-700: #8c4a26;
+  --dg-copper-800: #662e0d;
+  --dg-copper-900: #3f1400;
+  --dg-manuscript-50: #f7f3e8;
+  --dg-manuscript-100: #f1ead9;
+  --dg-manuscript-200: #e0d6bc;
+  --dg-manuscript-300: #cbbe9b;
+  --dg-manuscript-400: #b5a57c;
+  --dg-manuscript-500: #9d8d62;
+  --dg-manuscript-600: #85754a;
+  --dg-manuscript-700: #695b33;
+  --dg-manuscript-800: #4b3f1d;
+  --dg-manuscript-900: #2b2206;
+  --dg-ink-50: #f6f6f6;
+  --dg-ink-100: #eaeaea;
+  --dg-ink-200: #d7d7d7;
+  --dg-ink-300: #bfbfbf;
+  --dg-ink-400: #a6a6a6;
+  --dg-ink-500: #8e8e8e;
+  --dg-ink-600: #767676;
+  --dg-ink-700: #5c5c5c;
+  --dg-ink-800: #3c3c3c;
+  --dg-ink-900: #232323;
+  --dg-clay-50: #faf5ed;
+  --dg-clay-100: #f1e9dd;
+  --dg-clay-200: #e5d9c7;
+  --dg-clay-300: #ccbda5;
+  --dg-clay-400: #b6a488;
+  --dg-clay-500: #9f8b6e;
+  --dg-clay-600: #867357;
+  --dg-clay-700: #6a593f;
+  --dg-clay-800: #4c3e28;
+  --dg-clay-900: #2c2110;
+  --dg-alert-50: #ffebe5;
+  --dg-alert-100: #ffd9cf;
+  --dg-alert-200: #ffbbad;
+  --dg-alert-300: #ff9787;
+  --dg-alert-400: #ff7463;
+  --dg-alert-500: #ec5446;
+  --dg-alert-600: #ce372c;
+  --dg-alert-700: #b3261e;
+  --dg-alert-800: #800000;
+  --dg-alert-900: #520000;
+  --dg-void-50: #f2f6fe;
+  --dg-void-100: #e5eaf7;
+  --dg-void-200: #cfd6ea;
+  --dg-void-300: #b5bed8;
+  --dg-void-400: #9ba6c4;
+  --dg-void-500: #838ead;
+  --dg-void-600: #6b7594;
+  --dg-void-700: #515b76;
+  --dg-void-800: #373f56;
+  --dg-void-900: #0b1020;
+  --dg-aurora-50: #dcfcff;
+  --dg-aurora-100: #c0f4ff;
+  --dg-aurora-200: #92e5ff;
+  --dg-aurora-300: #4cc9f0;
+  --dg-aurora-400: #00b9e7;
+  --dg-aurora-500: #00a1d2;
+  --dg-aurora-600: #0087b7;
+  --dg-aurora-700: #006a96;
+  --dg-aurora-800: #004c71;
+  --dg-aurora-900: #002b48;
+
+  /* Semantic tokens. Components use these, never a scale stop. */
+  --dg-surface: #ffffff;
+  --dg-surface-raised: #ffffff;
+  --dg-surface-sunken: #f7f3e8;
+  --dg-surface-inverse: #232323;
+  --dg-text: #232323;
+  --dg-text-muted: #5c5c5c;
+  --dg-text-inverse: #f7f3e8;
+  --dg-text-on-primary: #ffffff;
+  --dg-text-on-secondary: #ffffff;
+  --dg-text-link: #ca4100;
+  --dg-border: #ccbda5;
+  --dg-border-subtle: #e5d9c7;
+  --dg-border-strong: #767676;
+  --dg-border-focus: #232323;
+  --dg-primary: #ca4100;
+  --dg-primary-hover: #a62700;
+  --dg-primary-active: #7d0800;
+  --dg-primary-border: #a62700;
+  --dg-primary-subtle: #ffeddf;
+  --dg-secondary: #3e674c;
+  --dg-secondary-hover: #22452f;
+  --dg-secondary-active: #0e2a19;
+  --dg-secondary-subtle: #eef9f1;
+  --dg-accent: #8c4a26;
+  --dg-accent-subtle: #fff1e7;
+  --dg-success: #3e674c;
+  --dg-success-subtle: #eef9f1;
+  --dg-warning: #8c4a26;
+  --dg-warning-subtle: #fff1e7;
+  --dg-danger: #b3261e;
+  --dg-danger-hover: #800000;
+  --dg-danger-subtle: #ffebe5;
+
+  /* Type. Display is never set below 20px. */
+  --dg-font-display: 'Poppins', Georgia, 'Times New Roman', serif;
+  --dg-font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dg-font-devanagari: 'Noto Serif Devanagari', serif;
+  --dg-font-malayalam: 'Noto Sans Malayalam', sans-serif;
+  --dg-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dg-text-xs: 0.75rem;
+  --dg-text-sm: 0.875rem;
+  --dg-text-base: 1rem;
+  --dg-text-lg: 1.125rem;
+  --dg-text-xl: 1.25rem;
+  --dg-text-2xl: 1.5rem;
+  --dg-text-3xl: 1.875rem;
+  --dg-text-4xl: 2.375rem;
+  --dg-text-5xl: 3rem;
+  --dg-leading-tight: 1.15;
+  --dg-leading-snug: 1.3;
+  --dg-leading-normal: 1.5;
+  --dg-leading-relaxed: 1.7;
+  --dg-weight-regular: 400;
+  --dg-weight-medium: 500;
+  --dg-weight-semibold: 600;
+  --dg-weight-bold: 700;
+  --dg-tracking-tight: -0.02em;
+  --dg-tracking-normal: 0;
+  --dg-tracking-wide: 0.04em;
+
+  /* Spacing — 4px grid. --dg-space-touch is the 44px minimum target. */
+  --dg-space-0: 0px;
+  --dg-space-1: 4px;
+  --dg-space-2: 8px;
+  --dg-space-3: 12px;
+  --dg-space-4: 16px;
+  --dg-space-5: 20px;
+  --dg-space-6: 24px;
+  --dg-space-8: 32px;
+  --dg-space-10: 40px;
+  --dg-space-12: 48px;
+  --dg-space-16: 64px;
+  --dg-space-20: 80px;
+  --dg-space-24: 96px;
+  --dg-space-touch: 44px;
+  --dg-radius-none: 0px;
+  --dg-radius-sm: 6px;
+  --dg-radius-md: 10px;
+  --dg-radius-lg: 16px;
+  --dg-radius-xl: 24px;
+  --dg-radius-2xl: 32px;
+  --dg-radius-full: 9999px;
+  --dg-shadow-sm: 0 1px 2px rgba(60, 60, 60, 0.06);
+  --dg-shadow-md: 0 2px 8px rgba(60, 60, 60, 0.08);
+  --dg-shadow-lg: 0 8px 24px rgba(60, 60, 60, 0.10);
+  --dg-shadow-focus: 0 0 0 3px rgba(242, 103, 39, 0.35);
+  --dg-duration-fast: 120ms;
+  --dg-duration-base: 180ms;
+  --dg-duration-slow: 280ms;
+  --dg-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dg-easing-enter: cubic-bezier(0, 0, 0, 1);
+  --dg-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --dg-z-base: 0;
+  --dg-z-dropdown: 1000;
+  --dg-z-sticky: 1100;
+  --dg-z-overlay: 1200;
+  --dg-z-dialog: 1300;
+  --dg-z-toast: 1400;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --dg-surface: #070a12;
+  --dg-surface-raised: #0e1424;
+  --dg-surface-sunken: #04060c;
+  --dg-surface-inverse: #f2f6fe;
+  --dg-text: #f2f6fe;
+  --dg-text-muted: #9ba6c4;
+  --dg-text-inverse: #0b1020;
+  --dg-text-on-primary: #232323;
+  --dg-text-on-secondary: #232323;
+  --dg-text-link: #4cc9f0;
+  --dg-border: #232b44;
+  --dg-border-subtle: #171e33;
+  --dg-border-strong: #6b7594;
+  --dg-border-focus: #ffffff;
+  --dg-primary: #f26727;
+  --dg-primary-hover: #fd7b45;
+  --dg-primary-active: #ff9d71;
+  --dg-primary-border: #fd7b45;
+  --dg-primary-subtle: #2a1409;
+  --dg-secondary: #88b395;
+  --dg-secondary-hover: #a5c9b0;
+  --dg-secondary-active: #c4dfcc;
+  --dg-secondary-subtle: #08221a;
+  --dg-accent: #4cc9f0;
+  --dg-accent-subtle: #062430;
+  --dg-success: #88b395;
+  --dg-success-subtle: #08221a;
+  --dg-warning: #db936e;
+  --dg-warning-subtle: #2a1409;
+  --dg-danger: #ff7463;
+  --dg-danger-hover: #ff9787;
+  --dg-danger-subtle: #2a0a08;
+
+  /* A drop shadow is invisible on near-black; depth is a glow and a hairline. */
+  --dg-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --dg-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --dg-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.65);
+  --dg-shadow-focus: 0 0 0 3px rgba(76, 201, 240, 0.45);
+}

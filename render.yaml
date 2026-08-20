@@ -1,0 +1,44 @@
+# Render blueprint for the API (spec Section 9: api-staging.dheergayush.net).
+#
+# The web app deploys to Vercel separately — see vercel.json. The API is deployed on its
+# own because Socket.io needs long-lived connections, which serverless does not give us.
+#
+# Secrets are NOT in this file. Every `sync: false` value must be set in the Render
+# dashboard (or via `render env`) before the first deploy. A missing one is caught at
+# boot by the Zod schema rather than at the call site.
+
+services:
+  - type: web
+    name: dheergayush-api-staging
+    runtime: node
+    plan: starter
+    region: singapore # closest Render region to ap-south-1; DB stays in Mumbai on Atlas
+    branch: main
+    rootDir: .
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @dheergayush/api... build
+    startCommand: node server/dist/main.js
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: PORT
+        value: '4000'
+      # Render injects RENDER_GIT_COMMIT; wire it into APP_VERSION at release time.
+      - key: APP_VERSION
+        value: staging
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGINS
+        value: https://staging.dheergayush.net
+      # ── set these in the dashboard; never commit them ──
+      - key: MONGODB_URI # Atlas M0, ap-south-1 (Mumbai) — data residency, spec Section 8
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false

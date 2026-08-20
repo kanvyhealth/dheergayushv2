@@ -1,0 +1,23 @@
+{
+  "name": "@dheergayush/client-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GENERATED — do not edit. Run `pnpm generate:clients`.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"@dheergayush/client-ts: generated, not linted\"",
+    "test": "echo \"@dheergayush/client-ts: generated; covered by contracts tests\""
+  },
+  "dependencies": {
+    "@dheergayush/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

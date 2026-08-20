@@ -1,0 +1,15 @@
+# GENERATED FILE — DO NOT EDIT. See packages/contracts/openapi.yaml.
+name: dheergayush_client
+description: Generated Dart client for the Dheergayush API. Do not edit by hand.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  crypto: ^3.0.3
+  http: ^1.2.0
+
+dev_dependencies:
+  test: ^1.25.0

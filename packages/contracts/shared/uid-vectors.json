@@ -1,0 +1,114 @@
+{
+  "$comment": "Frozen fixture. Read by packages/contracts/src/constants.spec.ts and packages/client-dart/test/uid_vectors_test.dart. Regenerate only with scripts/freeze-uid-vectors.ts --force, and only when the algorithm changes on purpose. roomId is computed from the same id purely as a string-format vector.",
+  "algorithm": "SHA-256(utf8(userId)) -> first 4 bytes as big-endian uint32 -> (value % AGORA_UID_MAX) + AGORA_UID_MIN",
+  "constants": {
+    "CONSULTATION_TIMEOUT_MS": 45000,
+    "PRESENCE_GRACE_MS": 45000,
+    "HEARTBEAT_INTERVAL_MS": 15000,
+    "FOLLOW_UP_PLAN_DAYS": 15,
+    "AGORA_UID_MIN": 1,
+    "AGORA_UID_MAX": 2147483647
+  },
+  "vectors": [
+    {
+      "userId": "507f1f77bcf86cd799439011",
+      "uid": 171295868,
+      "roomId": "room_cons_507f1f77bcf86cd799439011"
+    },
+    {
+      "userId": "507f1f77bcf86cd799439012",
+      "uid": 597366164,
+      "roomId": "room_cons_507f1f77bcf86cd799439012"
+    },
+    {
+      "userId": "507f191e810c19729de860ea",
+      "uid": 1987485739,
+      "roomId": "room_cons_507f191e810c19729de860ea"
+    },
+    {
+      "userId": "5f8d0d55b54764421b7156c3",
+      "uid": 1912852258,
+      "roomId": "room_cons_5f8d0d55b54764421b7156c3"
+    },
+    {
+      "userId": "6098a1b2c3d4e5f601234567",
+      "uid": 572754060,
+      "roomId": "room_cons_6098a1b2c3d4e5f601234567"
+    },
+    {
+      "userId": "61a3f5c9d2e4b8a70c1d9e2f",
+      "uid": 940257517,
+      "roomId": "room_cons_61a3f5c9d2e4b8a70c1d9e2f"
+    },
+    {
+      "userId": "62b4e6dab3f5c9a81d2e0f30",
+      "uid": 697330757,
+      "roomId": "room_cons_62b4e6dab3f5c9a81d2e0f30"
+    },
+    {
+      "userId": "63c5f7ebc406dab92e3f1041",
+      "uid": 1063871522,
+      "roomId": "room_cons_63c5f7ebc406dab92e3f1041"
+    },
+    {
+      "userId": "64d608fcd517ebca3f402152",
+      "uid": 1954572387,
+      "roomId": "room_cons_64d608fcd517ebca3f402152"
+    },
+    {
+      "userId": "65e719ade628fcdb40513263",
+      "uid": 1069689305,
+      "roomId": "room_cons_65e719ade628fcdb40513263"
+    },
+    {
+      "userId": "66f82abef739adec51624374",
+      "uid": 544413289,
+      "roomId": "room_cons_66f82abef739adec51624374"
+    },
+    {
+      "userId": "67093bcf084abefd62735485",
+      "uid": 1020623034,
+      "roomId": "room_cons_67093bcf084abefd62735485"
+    },
+    {
+      "userId": "681a4cd0195bcf0e73846596",
+      "uid": 399860867,
+      "roomId": "room_cons_681a4cd0195bcf0e73846596"
+    },
+    {
+      "userId": "692b5de12a6cd01f849576a7",
+      "uid": 201521025,
+      "roomId": "room_cons_692b5de12a6cd01f849576a7"
+    },
+    {
+      "userId": "6a3c6ef23b7de1209506870b",
+      "uid": 742933889,
+      "roomId": "room_cons_6a3c6ef23b7de1209506870b"
+    },
+    {
+      "userId": "6b4d7f034c8ef2310617981c",
+      "uid": 428708654,
+      "roomId": "room_cons_6b4d7f034c8ef2310617981c"
+    },
+    {
+      "userId": "6c5e80145d90031728289a2d",
+      "uid": 925876131,
+      "roomId": "room_cons_6c5e80145d90031728289a2d"
+    },
+    {
+      "userId": "6d6f91256ea114283939ab3e",
+      "uid": 1975903718,
+      "roomId": "room_cons_6d6f91256ea114283939ab3e"
+    },
+    {
+      "userId": "aBcDeF0123456789xyzUVW",
+      "uid": 43653635,
+      "roomId": "room_cons_aBcDeF0123456789xyzUVW"
+    },
+    {
+      "userId": "വൈദ്യൻ-आयुर्वेद-42",
+      "uid": 1954912665,
+      "roomId": "room_cons_വൈദ്യൻ-आयुर्वेद-42"
+    }
+  ]
+}
