@@ -7,10 +7,11 @@ out/
 coverage/
 *.tsbuildinfo
 
-# env — never commit real secrets. .env.example is the only committed env file.
+# env — never commit real secrets. Example templates are tracked.
 .env
 .env.*
 !.env.example
+!.env.vercel.example
 
 # playwright
 test-results/

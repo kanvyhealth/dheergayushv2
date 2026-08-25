@@ -69,6 +69,16 @@ const nextConfig = {
         hostname: 'res.cloudinary.com',
         pathname: '/hra1hmsw/image/upload/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      // Signed R2 / S3-compatible URLs (prescription PDFs use signed GETs; catalogue
+      // images may also land here once storage is wired on staging).
+      {
+        protocol: 'https',
+        hostname: '*.r2.cloudflarestorage.com',
+      },
     ],
   },
 };
