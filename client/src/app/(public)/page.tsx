@@ -67,6 +67,56 @@ async function load(search: Search): Promise<{
     categories: categories.data,
     brands: brands.data,
   };
+  const t = await getTranslations('home');
+  const features = [
+    ['consultation', t('featureConsultTitle'), t('featureConsultBody')],
+    ['prescription', t('featurePrescriptionTitle'), t('featurePrescriptionBody')],
+    ['medicine', t('featurePharmacyTitle'), t('featurePharmacyBody')],
+  ] as const;
+  const steps = [
+    [t('stepOneTitle'), t('stepOneBody')],
+    [t('stepTwoTitle'), t('stepTwoBody')],
+    [t('stepThreeTitle'), t('stepThreeBody')],
+  ];
+
+  return (
+    <main id="main">
+      <section className="border-b border-dg-border-subtle bg-dg-ink-900 text-dg-manuscript-50">
+        <div className="dg-shell grid items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-dg-copper-300">{t('eyebrow')}</p>
+            <h1 className="font-display mt-5 max-w-3xl text-5xl leading-[0.98] md:text-7xl">{t('heading')} <span className="text-dg-copper-300">{t('headingAccent')}</span></h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-dg-manuscript-200">{t('intro')}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/doctors" className="landing-primary-btn min-h-touch px-6">{t('primaryCta')} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/store" className="landing-outline-btn min-h-touch border-dg-manuscript-200/40 px-6 text-dg-manuscript-50">{t('secondaryCta')}</Link>
+            </div>
+            <div className="mt-12 grid gap-4 border-t border-dg-manuscript-200/20 pt-5 text-sm text-dg-manuscript-200 sm:grid-cols-3">
+              {[t('heroFeatureNatural'), t('heroFeatureBalance'), t('heroFeatureEfficient')].map((item) => <span key={item} className="flex items-center gap-2"><Check className="h-4 w-4 text-dg-copper-300" />{item}</span>)}
+            </div>
+          </div>
+          <HeroVideo />
+        </div>
+      </section>
+
+      <section className="bg-dg-surface py-16 md:py-24">
+        <div className="dg-shell">
+          <p className="text-xs uppercase tracking-[0.2em] text-dg-tulsi-700">{t('featuresEyebrow')}</p>
+          <h2 className="font-display mt-4 max-w-2xl text-4xl leading-tight text-dg-ink-900 md:text-5xl">{t('featuresHeading')}</h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {features.map(([kind, title, body], index) => <article key={kind} className="landing-card overflow-hidden"><div className="bg-dg-tulsi-900 px-6 pt-6"><RemedyVisual kind={kind} tone="inverse" className="mx-auto h-36 w-36" /></div><div className="p-6"><p className="text-xs uppercase tracking-[0.16em] text-dg-text-muted">0{index + 1}</p><h3 className="font-display mt-3 text-2xl text-dg-ink-900">{title}</h3><p className="mt-3 leading-7 text-dg-text-muted">{body}</p></div></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-dg-border-subtle bg-dg-manuscript-100 py-16 md:py-24"><div className="dg-shell grid items-center gap-12 md:grid-cols-2"><AboutVisual /><div><p className="text-xs uppercase tracking-[0.2em] text-dg-tulsi-700">{t('aboutEyebrow')}</p><h2 className="font-display mt-4 text-4xl leading-tight text-dg-ink-900 md:text-5xl">{t('aboutHeading')}</h2><p className="mt-6 max-w-xl text-lg leading-8 text-dg-text-muted">{t('aboutBody')}</p><Link href="/doctors" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-dg-tulsi-800 underline underline-offset-4">{t('aboutCta')} <ArrowRight className="h-4 w-4" /></Link></div></div></section>
+
+      <section id="how-it-works" className="bg-dg-tulsi-900 py-16 text-dg-manuscript-50 md:py-24"><div className="dg-shell"><p className="text-xs uppercase tracking-[0.2em] text-dg-copper-300">{t('stepsEyebrow')}</p><h2 className="font-display mt-4 text-4xl md:text-5xl">{t('stepsHeading')}</h2><div className="mt-12 grid gap-8 md:grid-cols-3">{steps.map(([title, body], index) => <div key={title} className="border-t border-dg-manuscript-200/30 pt-5"><div className="flex items-center gap-3 text-dg-copper-300"><Circle className="h-4 w-4 fill-current" /><span className="text-xs uppercase tracking-[0.16em]">0{index + 1}</span></div><h3 className="font-display mt-5 text-2xl">{title}</h3><p className="mt-3 leading-7 text-dg-manuscript-200">{body}</p></div>)}</div></div></section>
+
+      <section className="bg-dg-copper-400 py-14 text-center text-dg-ink-900 md:py-20"><div className="dg-shell"><p className="text-xs uppercase tracking-[0.2em]">{t('closingEyebrow')}</p><h2 className="font-display mx-auto mt-4 max-w-2xl text-4xl leading-tight md:text-5xl">{t('closingHeading')}</h2><p className="mt-4 text-lg">{t('closingBody')}</p><Link href="/doctors" className="landing-dark-btn mt-8 min-h-touch px-6">{t('primaryCta')} <ArrowRight className="h-4 w-4" /></Link></div></section>
+    </main>
+  );
+}
 }
 
 export default async function StorePage({
