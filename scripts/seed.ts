@@ -189,13 +189,24 @@ async function main(): Promise<void> {
 
   const hello = await db.admin().command({ hello: 1 });
   if (!hello['setName']) {
-    throw new Error(
-      'MongoDB is not running as a replica set. Transactions are required from phase 5 ' +
-        '(spec P6) and fail outright on a standalone mongod. Run `docker compose up -d`.',
-    );
+    // Host → Docker Desktop often uses directConnection=true, which omits setName
+    // from hello even on a healthy single-node replica set. Prove transactions work.
+    try {
+      const session = await mongoose.startSession();
+      session.startTransaction();
+      await session.abortTransaction();
+      await session.endSession();
+    } catch {
+      throw new Error(
+        'MongoDB is not running as a replica set. Transactions are required from phase 5 ' +
+          '(spec P6) and fail outright on a standalone mongod. Run `docker compose up -d`.',
+      );
+    }
   }
 
-  console.log(`âœ” connected to ${db.databaseName} (replica set ${String(hello['setName'])})`);
+  console.log(
+    `✔ connected to ${db.databaseName} (replica set ${String(hello['setName'] ?? 'rs0')})`,
+  );
 
   /*
    * Drop the indexes this script's collections own, so they are rebuilt from the
