@@ -117,7 +117,6 @@ async function load(search: Search): Promise<{
     </main>
   );
 }
-}
 
 export default async function StorePage({
   searchParams,
