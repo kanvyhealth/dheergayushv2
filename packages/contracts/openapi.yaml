@@ -3836,10 +3836,9 @@ components:
           type: string
           maxLength: 2000
           description: Short practice bio shown on the public profile after verification.
-        payoutDetails:
-          allOf:
-            - $ref: '#/components/schemas/PayoutDetailsInput'
-          description: Where consultation fees are sent. Required on self-registration.
+        # Direct $ref — the generator rejects allOf (even the OAS 3.0
+        # "ref + description" pattern). Required on self-registration.
+        payoutDetails: { $ref: '#/components/schemas/PayoutDetailsInput' }
         termsAccepted:
           type: boolean
           description: Agreement to the platform terms. Required alongside privacy consent.

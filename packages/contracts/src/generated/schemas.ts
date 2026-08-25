@@ -802,7 +802,7 @@ export const registerDoctorRequestSchema = z.object({
   city: z.string().max(80).optional(),
   state: z.string().max(80).optional(),
   consultationFee: paiseSchema,
-  bio: z.string().max(300).optional(),
+  bio: z.string().max(2000).optional(),
   payoutDetails: payoutDetailsInputSchema,
   termsAccepted: z.boolean(),
   photoObjectKey: z.string().min(1).max(500).optional(),
