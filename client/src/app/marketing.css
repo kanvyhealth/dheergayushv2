@@ -13,7 +13,10 @@
  */
 
 .landing-theme {
-  color-scheme: light;
+  /* Force light UI even when the OS is in dark mode — no dark theme on marketing. */
+  color-scheme: light only;
+  background-color: var(--dg-surface);
+  color: var(--dg-text);
 }
 
 /*
@@ -93,25 +96,25 @@
 
 /* ── Bands ───────────────────────────────────────────────────────────────────
  *
- * Full-bleed brand-charcoal bands: announcement, feature strip, footer. Orange
- * accents and ivory type sit on top — the two official brand colours from the
- * style guide, not the Ayurvedic green the redesign prototype used.
+ * Light brand chrome only — saffron / ivory. No charcoal or dark-green bands
+ * (homepage stays the original light brand look; OS dark mode is ignored).
  */
 .landing-announcement {
-  background-color: var(--dg-ink-900);
-  color: var(--dg-manuscript-100);
+  background-color: var(--dg-saffron-500);
+  color: #fff;
   font-size: var(--dg-text-xs);
   letter-spacing: 0.06em;
 }
 
 .landing-strip {
-  background-color: var(--dg-ink-800);
-  color: var(--dg-manuscript-50);
+  background-color: var(--dg-manuscript-100);
+  color: var(--dg-ink-900);
 }
 
 .landing-footer {
-  background-color: var(--dg-ink-900);
-  color: var(--dg-manuscript-100);
+  background-color: var(--dg-surface);
+  color: var(--dg-text);
+  border-top: 1px solid var(--dg-border-subtle);
 }
 
 /*

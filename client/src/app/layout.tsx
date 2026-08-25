@@ -43,6 +43,7 @@ export const viewport: Viewport = {
   /*
     Official brand orange — matches the logo and the saffron token. Paints the mobile
     browser chrome; the page surface itself stays ivory via `--dg-surface`.
+    `colorScheme: 'light'` tells the browser not to apply OS dark-mode chrome to the app.
   */
   themeColor: '#F26727',
   colorScheme: 'light',
@@ -73,8 +74,8 @@ export default async function RootLayout({
     */
     // `lang` drives the script-specific font rules in globals.css as well as screen
     // reader pronunciation, so it is read from next-intl rather than hardcoded.
-    <html lang={locale} className={fontVariables}>
-      <body className="antialiased">
+    <html lang={locale} className={fontVariables} style={{ colorScheme: 'light' }}>
+      <body className="bg-dg-surface text-dg-text antialiased" style={{ colorScheme: 'light' }}>
         {/*
           Who is behind the site (task 18). On a health platform this is the block that
           establishes there is a real registered company taking the consultations, which

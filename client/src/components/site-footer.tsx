@@ -27,8 +27,8 @@ export async function SiteFooter(): Promise<ReactElement> {
           title={t('companyHeading')}
           testId="footer-company"
         >
-          <p className="font-medium text-dg-manuscript-50">{ORGANISATION.legalName}</p>
-          <p className="mt-2 leading-relaxed">{ORGANISATION.registeredAddress}</p>
+          <p className="font-medium text-dg-ink-900">{ORGANISATION.legalName}</p>
+          <p className="mt-2 leading-relaxed text-dg-text-muted">{ORGANISATION.registeredAddress}</p>
         </FooterCard>
 
         <FooterCard icon={Headphones} title={t('supportHeading')} testId="footer-support">
@@ -36,7 +36,7 @@ export async function SiteFooter(): Promise<ReactElement> {
             {t('supportEmailLabel')}{' '}
             <a
               href={`mailto:${contacts.email}`}
-              className="text-dg-saffron-400 underline-offset-4 hover:underline"
+              className="text-dg-saffron-600 underline-offset-4 hover:underline"
             >
               {contacts.email}
             </a>
@@ -45,7 +45,7 @@ export async function SiteFooter(): Promise<ReactElement> {
             {t('supportPhoneLabel')}{' '}
             <a
               href={`tel:${contacts.phone.replace(/\s+/g, '')}`}
-              className="text-dg-saffron-400 underline-offset-4 hover:underline"
+              className="text-dg-saffron-600 underline-offset-4 hover:underline"
             >
               {contacts.phone}
             </a>
@@ -58,7 +58,7 @@ export async function SiteFooter(): Promise<ReactElement> {
               <Link
                 key={item.href}
                 href={item.href}
-                className="w-fit text-dg-manuscript-100 transition-colors hover:text-dg-manuscript-50"
+                className="w-fit text-dg-text transition-colors hover:text-dg-saffron-600"
               >
                 {t(`links.${item.key}`)}
               </Link>
@@ -68,38 +68,38 @@ export async function SiteFooter(): Promise<ReactElement> {
       </div>
 
       <div className="dg-shell pb-10">
-        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-dg-ink-700 bg-dg-ink-800 px-5 py-6 md:flex-row md:items-center md:px-8">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-dg-border-subtle bg-dg-manuscript-100 px-5 py-6 md:flex-row md:items-center md:px-8">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dg-saffron-600/15">
-              <Stethoscope className="h-5 w-5 text-dg-saffron-400" aria-hidden="true" strokeWidth={1.5} />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dg-saffron-100">
+              <Stethoscope className="h-5 w-5 text-dg-saffron-600" aria-hidden="true" strokeWidth={1.5} />
             </span>
             <div>
-              <p className="font-display text-lg text-dg-manuscript-50">{t('joinHeading')}</p>
-              <p className="mt-1 max-w-xl text-sm leading-relaxed text-dg-manuscript-300">
+              <p className="font-display text-lg text-dg-ink-900">{t('joinHeading')}</p>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-dg-text-muted">
                 {t('joinBody')}
               </p>
             </div>
           </div>
-          <Link href="/join-as-doctor" className="landing-solid-btn shrink-0 px-5" data-testid="footer-doctor-join">
+          <Link href="/join-as-doctor" className="landing-primary-btn shrink-0 px-5" data-testid="footer-doctor-join">
             <Stethoscope className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
             {t('joinCta')}
           </Link>
         </div>
       </div>
 
-      <div className="border-t border-dg-ink-700">
+      <div className="border-t border-dg-border-subtle">
         <div className="dg-shell flex flex-col gap-4 py-6">
           <nav
             aria-label={t('legalNav')}
-            className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-dg-manuscript-400"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-dg-text-muted"
           >
             {LEGAL_LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-dg-manuscript-50">
+              <Link key={item.href} href={item.href} className="hover:text-dg-saffron-600">
                 {t(`links.${item.key}`)}
               </Link>
             ))}
           </nav>
-          <p className="text-xs text-dg-manuscript-400">
+          <p className="text-xs text-dg-text-muted">
             © {new Date().getFullYear()} {ORGANISATION.legalName}. {t('rights')}
           </p>
         </div>
@@ -140,11 +140,11 @@ function FooterCard({
   return (
     <section
       data-testid={testId}
-      className="rounded-2xl border border-dg-ink-700 bg-dg-ink-800 p-5 text-sm text-dg-manuscript-200 md:p-6"
+      className="rounded-2xl border border-dg-border-subtle bg-dg-manuscript-100 p-5 text-sm text-dg-text-muted md:p-6"
     >
       <div className="mb-4 flex items-center gap-2">
-        <Icon className="h-5 w-5 text-dg-saffron-400" aria-hidden="true" strokeWidth={1.5} />
-        <h2 className="font-display text-lg text-dg-manuscript-50">{title}</h2>
+        <Icon className="h-5 w-5 text-dg-saffron-600" aria-hidden="true" strokeWidth={1.5} />
+        <h2 className="font-display text-lg text-dg-ink-900">{title}</h2>
       </div>
       {children}
     </section>
