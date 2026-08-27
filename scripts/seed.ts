@@ -174,11 +174,19 @@ async function main(): Promise<void> {
   }
 
   // This script empties collections. Getting that wrong once is unrecoverable, so
-  // the guard is a refusal rather than a warning.
+  // the guard is a refusal rather than a warning. Trial/staging Atlas is allowed when:
+  // - the URI contains "staging", or
+  // - SEED_ALLOW_ATLAS=true is set explicitly (destroys data on that cluster).
   if (uri.startsWith('mongodb+srv:') && !/staging/i.test(uri)) {
-    throw new Error(
-      'MONGODB_URI points at a hosted cluster that is not staging. Refusing to seed â€” ' +
-        'this script deletes data.',
+    if (process.env['SEED_ALLOW_ATLAS'] !== 'true') {
+      throw new Error(
+        'MONGODB_URI points at a hosted cluster that is not staging. Refusing to seed — ' +
+          'this script deletes data. For a trial Atlas seed, set SEED_ALLOW_ATLAS=true ' +
+          '(and use the same MONGODB_URI as Render).',
+      );
+    }
+    console.warn(
+      '⚠ SEED_ALLOW_ATLAS=true — seeding a hosted MongoDB cluster. Collections will be cleared.',
     );
   }
 

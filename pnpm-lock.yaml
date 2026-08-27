@@ -92,6 +92,10 @@ importers:
       socket.io-client:
         specifier: 4.8.1
         version: 4.8.1
+    optionalDependencies:
+      '@parcel/watcher-win32-x64':
+        specifier: 2.6.0
+        version: 2.6.0
     devDependencies:
       '@types/node':
         specifier: 22.10.5
